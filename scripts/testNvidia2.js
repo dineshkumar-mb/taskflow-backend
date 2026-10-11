@@ -3,7 +3,7 @@ const fs = require('fs');
 
 const openai = new OpenAI({
     baseURL: 'https://ai.api.nvidia.com/v1',
-    apiKey: process.env.NVIDIA_API_KEY || 'REDACTED_NVIDIA_KEY'
+    apiKey: process.env.NVIDIA_API_KEY
 });
 
 async function test() {
