@@ -1,5 +1,12 @@
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 const { OpenAI } = require('openai');
 const fs = require('fs');
+
+if (!process.env.NVIDIA_API_KEY) {
+    console.error('Error: NVIDIA_API_KEY is not set in environment or backend/.env');
+    process.exit(1);
+}
 
 const openai = new OpenAI({
     baseURL: 'https://ai.api.nvidia.com/v1',
